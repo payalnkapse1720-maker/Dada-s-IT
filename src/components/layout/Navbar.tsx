@@ -631,17 +631,15 @@ export default function Navbar({ onOpenSearch }: NavbarProps) {
               <div className="absolute -inset-1 bg-gradient-to-r from-primary/15 via-primary-container/25 to-primary/15 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Framed Badge */}
-              <div className="relative flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/95 border border-primary/20 shadow-xs group-hover:shadow-[0_4px_20px_rgba(0,101,144,0.14)] group-hover:border-primary/40 transition-all duration-300">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 flex items-center justify-center p-1 shrink-0 group-hover:rotate-3 transition-transform duration-200">
-                  <Image
-                    src={businessInfo.logoPath}
-                    alt="DADA'S I.T Services & Security Solutions Official Logo"
-                    width={32}
-                    height={32}
-                    priority
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="relative flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl bg-white/95 border border-primary/20 shadow-xs group-hover:shadow-[0_4px_20px_rgba(0,101,144,0.14)] group-hover:border-primary/40 transition-all duration-300">
+                <Image
+                  src="/images/itdss-logo-cropped.png"
+                  alt="DADA'S I.T Services & Security Solutions Official Logo"
+                  width={42}
+                  height={50}
+                  priority
+                  className="w-auto h-[48px] sm:h-[50px] max-h-[50px] object-contain shrink-0"
+                />
                 <div className="flex flex-col text-left">
                   <span className="font-extrabold text-sm sm:text-base tracking-tight font-manrope leading-none text-on-surface flex items-center gap-1">
                     <span>DADA&apos;S</span>
