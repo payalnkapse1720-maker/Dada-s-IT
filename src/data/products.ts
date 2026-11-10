@@ -2,13 +2,16 @@ import { Product } from "@/types";
 
 export const productCategories = [
   "All Categories",
-  "Networking Equipment",
-  "CCTV & Surveillance",
-  "Biometric & Access Control",
-  "Servers & Storage",
   "Laptops & Desktops",
-  "Computer Components (RAM/SSD/GPU)",
-  "Power & UPS Automation"
+  "Servers & Storage",
+  "CCTV & Surveillance",
+  "Security & Access Control",
+  "Networking Equipment",
+  "Power & UPS Equipment"
+];
+
+export const plannedCategories = [
+  "Telecom Equipment"
 ];
 
 export const productsData: Product[] = [
@@ -22,7 +25,7 @@ export const productsData: Product[] = [
     rating: 4.9,
     inStock: true,
     featured: true,
-    badge: "Enterprise Standard",
+    badge: "PoE+ Managed",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAbnSd1H46S4phLDEhR34HKFY3kxKQffsRLHmymtMN8ThyuqjFrzfRPQW4FR8RmEhasqqbvxWWl2DxcyW1j9XdJiFEmxIw1LwDFMLVCMA4kOvmiWWVfXOuzaLhN37pfuYavLvNvI4kKlTPro0xVu4d-wAI1Z1ofk2vhGhUa23JmqzOAd7xST17tu5LlPG7Wa7iJaO2a7sY4awbRgokV_6DU2ZIuMmj3v7ZylleZn7J4etMiTP4yH42lbA",
     description: "Layer 3 managed switch featuring 48 Gigabit Ethernet PoE+ ports and 4x 10G SFP+ uplink ports. Designed for heavy enterprise campus backbones and IP CCTV power delivery.",
     specs: {
@@ -43,7 +46,7 @@ export const productsData: Product[] = [
     rating: 4.8,
     inStock: true,
     featured: true,
-    badge: "Best Seller",
+    badge: "4K AI Vision",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC9djt2MVNla-2Fe45oT-ZKwGVSqbkLy36Zbv8dWlS4Y8ldzM2IcW9IIXl-JiUi81KBBy6s8Y7CNvSdnQMxd_vfRqaRTbpv2IrU-XzlcO4p1V3K5QgZJe1NvJ79oOQ4hrslqLw1QrMNeh3-eiGZnu8Fxvi-14aBt8tzAFzJLXu1s6Vo8gSEk5-043GYfe9ojeKMgY7rrBujMuiN5s4kXpLr3rK4caT9jsBq6QijhG9QeVY_W8EBpe65JA",
     description: "8MP (3840x2160) Starlight AI Dome Camera with motor-driven varifocal lens, ColorVu low-light sensor, perimeter tripwire detection, and IP67 / IK10 weatherproof vandal casing.",
     specs: {
@@ -58,13 +61,13 @@ export const productsData: Product[] = [
     id: "bio-01",
     name: "AI Face Recognition & Touchless Biometric Terminal",
     slug: "ai-face-recognition-touchless-biometric-terminal",
-    category: "Biometric & Access Control",
+    category: "Security & Access Control",
     brand: "ZKTeco / eSSL / Suprema",
     price: "Custom Quote",
     rating: 4.9,
     inStock: true,
     featured: true,
-    badge: "Contactless",
+    badge: "Biometric Access",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAbnSd1H46S4phLDEhR34HKFY3kxKQffsRLHmymtMN8ThyuqjFrzfRPQW4FR8RmEhasqqbvxWWl2DxcyW1j9XdJiFEmxIw1LwDFMLVCMA4kOvmiWWVfXOuzaLhN37pfuYavLvNvI4kKlTPro0xVu4d-wAI1Z1ofk2vhGhUa23JmqzOAd7xST17tu5LlPG7Wa7iJaO2a7sY4awbRgokV_6DU2ZIuMmj3v7ZylleZn7J4etMiTP4yH42lbA",
     description: "High-speed multi-modal attendance & access controller with dual-camera anti-spoofing facial recognition, RFID reader, and cloud attendance software integration.",
     specs: {
@@ -85,7 +88,7 @@ export const productsData: Product[] = [
     rating: 5.0,
     inStock: true,
     featured: true,
-    badge: "Enterprise Core",
+    badge: "Dual Xeon 2U",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDews7LI5yuukkIYeIlta2sF8I8BEvvUDh0C38GemiGk7LEmlwmUaZA27J9gn55dg03bwFXe3kphbdSwm3sS2Laws8f5iSToefDDF2Mvz9-GVYZNmxk-60GjrHZpXVQ-5OUUXelOCwin_nB54upWsU_YT2plN_BOOzkdUYq6BDrfczX7MhaRoZW395zAc5uZuZ37PniuqobC-Oqbv-npePtBNin71vveGwh6erq4oQQySUKGEXnFWF9qw",
     description: "High-density 2U dual-socket rack server optimized for virtualization, database hosting, and high-performance computing workloads. Equipped with redundant titanium power supplies.",
     specs: {
@@ -100,12 +103,13 @@ export const productsData: Product[] = [
     id: "vdp-01",
     name: "Multi-Apartment IP Video Door Phone & Intercom Station",
     slug: "multi-apartment-ip-video-door-phone",
-    category: "Biometric & Access Control",
+    category: "Security & Access Control",
     brand: "Hikvision / Akuvox",
     price: "Custom Quote",
     rating: 4.7,
     inStock: true,
     featured: false,
+    badge: "IP Intercom",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAbnSd1H46S4phLDEhR34HKFY3kxKQffsRLHmymtMN8ThyuqjFrzfRPQW4FR8RmEhasqqbvxWWl2DxcyW1j9XdJiFEmxIw1LwDFMLVCMA4kOvmiWWVfXOuzaLhN37pfuYavLvNvI4kKlTPro0xVu4d-wAI1Z1ofk2vhGhUa23JmqzOAd7xST17tu5LlPG7Wa7iJaO2a7sY4awbRgokV_6DU2ZIuMmj3v7ZylleZn7J4etMiTP4yH42lbA",
     description: "IP-based video door station with 2MP wide-angle camera, keypad, RFID reader, and mobile app call forwarding for commercial towers and residential complexes.",
     specs: {
@@ -125,6 +129,7 @@ export const productsData: Product[] = [
     rating: 4.8,
     inStock: true,
     featured: false,
+    badge: "64-Channel RAID",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC9djt2MVNla-2Fe45oT-ZKwGVSqbkLy36Zbv8dWlS4Y8ldzM2IcW9IIXl-JiUi81KBBy6s8Y7CNvSdnQMxd_vfRqaRTbpv2IrU-XzlcO4p1V3K5QgZJe1NvJ79oOQ4hrslqLw1QrMNeh3-eiGZnu8Fxvi-14aBt8tzAFzJLXu1s6Vo8gSEk5-043GYfe9ojeKMgY7rrBujMuiN5s4kXpLr3rK4caT9jsBq6QijhG9QeVY_W8EBpe65JA",
     description: "High-capacity commercial NVR supporting up to 64 IP cameras with up to 12MP recording resolution, dual HDMI 4K video outputs, and 8 SATA HDD bays.",
     specs: {
@@ -145,7 +150,7 @@ export const productsData: Product[] = [
     rating: 4.9,
     inStock: true,
     featured: true,
-    badge: "Bulk Available",
+    badge: "Commercial Fleet",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCWtX4-Ox2hlUr-8KDDMO0LCvdFdw7oHPPNsScX8yKkfRlgr24sq_u0qtkyQ6FFyZq4nKDehhUqCl5_Hx5IMW5tdHa3NPBfyePX8DiRuJ1EC7b1odrhRjb1oARa18Btsj1GcHD3u-VH999X4aJiAwxbuZwxuiy56sboOJzQwHT8Y_ipwMNwXrd4UGqM0-tJIgtHYPJhn2jiLAiwEoZxfgyYj-Qjxt6PpMkD6IOzek7PBsRqt5AIun9bZQ",
     description: "Commercial-grade laptops and desktop towers engineered for 24/7 reliability, MIL-SPEC durability, hardware encryption (TPM 2.0), and 3-Year ProSupport.",
     specs: {
@@ -160,12 +165,13 @@ export const productsData: Product[] = [
     id: "ups-01",
     name: "Online Double-Conversion 10kVA - 30kVA Industrial UPS",
     slug: "online-double-conversion-industrial-ups",
-    category: "Power & UPS Automation",
+    category: "Power & UPS Equipment",
     brand: "APC Schneider / Vertiv / Emerson",
     price: "Custom Quote",
     rating: 4.9,
     inStock: true,
     featured: false,
+    badge: "Online Double-Conversion",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDews7LI5yuukkIYeIlta2sF8I8BEvvUDh0C38GemiGk7LEmlwmUaZA27J9gn55dg03bwFXe3kphbdSwm3sS2Laws8f5iSToefDDF2Mvz9-GVYZNmxk-60GjrHZpXVQ-5OUUXelOCwin_nB54upWsU_YT2plN_BOOzkdUYq6BDrfczX7MhaRoZW395zAc5uZuZ37PniuqobC-Oqbv-npePtBNin71vveGwh6erq4oQQySUKGEXnFWF9qw",
     description: "Zero-transfer-time online double-conversion three-phase UPS system with external battery bank provision, guaranteeing continuous clean power for server rooms.",
     specs: {

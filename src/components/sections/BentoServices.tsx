@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Router, Video, Fingerprint, Headphones, Globe, Wrench, Shield, Check } from "lucide-react";
+import { ArrowRight, Router, Video, Fingerprint, Headphones, Globe, Server, Wrench, Shield, Check } from "lucide-react";
 import { servicesData } from "@/data/services";
 
 export default function BentoServices() {
@@ -12,7 +12,7 @@ export default function BentoServices() {
     Fingerprint,
     Headphones,
     Globe,
-    Server: Router,
+    Server,
     Wrench,
   };
 
@@ -37,7 +37,7 @@ export default function BentoServices() {
           href="/services"
           className="inline-flex items-center gap-2 text-primary font-manrope font-bold text-sm hover:translate-x-1 transition-transform group shrink-0"
         >
-          <span>Explore All 12+ Solutions</span>
+          <span>Explore All Services</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>

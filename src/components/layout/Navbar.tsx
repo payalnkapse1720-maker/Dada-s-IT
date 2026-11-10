@@ -20,6 +20,7 @@ import {
   Server,
   Laptop,
   Zap,
+  Globe,
   Router,
   Fingerprint,
   Headphones,
@@ -61,9 +62,9 @@ const productMenuItems = [
     icon: Laptop,
   },
   {
-    title: "Power & UPS Automation",
+    title: "Power & UPS Equipment",
     desc: "Online industrial UPS, power backups & surge protection",
-    href: "/products?category=Power+%26+UPS+Automation",
+    href: "/products?category=Power+%26+UPS+Equipment",
     icon: Zap,
   },
 ];
@@ -94,10 +95,16 @@ const serviceMenuItems = [
     icon: Headphones,
   },
   {
+    title: "Server Sales, Deployment & Storage",
+    desc: "Rack/tower servers, SAN/NAS arrays & virtualization",
+    href: "/services/server-sales-services",
+    icon: Server,
+  },
+  {
     title: "Cloud & Digital Solutions",
     desc: "Hybrid cloud migration, custom portals & server setups",
     href: "/services/cloud-digital",
-    icon: Server,
+    icon: Globe,
   },
 ];
 

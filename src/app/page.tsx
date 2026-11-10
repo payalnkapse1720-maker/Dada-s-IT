@@ -3,6 +3,7 @@ import HeroSection from "@/components/sections/HeroSection";
 import MarqueeSection from "@/components/sections/MarqueeSection";
 import BentoServices from "@/components/sections/BentoServices";
 import StatsSection from "@/components/sections/StatsSection";
+import FeaturedProducts from "@/components/sections/FeaturedProducts";
 import ProjectsMasonry from "@/components/sections/ProjectsMasonry";
 import IndustriesSection from "@/components/sections/IndustriesSection";
 import ProcessSection from "@/components/sections/ProcessSection";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <MarqueeSection />
       <BentoServices />
       <StatsSection />
+      <FeaturedProducts />
       <ProjectsMasonry limit={6} showFilter={false} />
       <IndustriesSection />
       <ProcessSection />

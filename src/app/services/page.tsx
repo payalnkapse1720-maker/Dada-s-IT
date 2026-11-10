@@ -8,7 +8,7 @@ import CTASection from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "Enterprise Solutions & Services | DADA'S I.T Services & Security Solutions",
   description:
-    "Explore our complete 12+ enterprise service catalog: Structural Cabling, 4K CCTV, Biometric Access Control, ITFMS, Server Sales, and AMC Maintenance.",
+    "Explore our comprehensive enterprise service catalog: Structural Cabling, 4K CCTV, Biometric Access Control, ITFMS, Server Sales, and AMC Maintenance.",
 };
 
 export default function ServicesPage() {

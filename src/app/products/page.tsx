@@ -1,18 +1,46 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, Suspense } from "react";
 import Image from "next/image";
-import { Package, Search, Filter, ShieldCheck, Check, Send, Sparkles, Star } from "lucide-react";
-import { productsData, productCategories } from "@/data/products";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Package, Search, Send } from "lucide-react";
+import { productsData, productCategories, plannedCategories } from "@/data/products";
 import { Product } from "@/types";
 import ProductQuoteModal from "@/components/forms/ProductQuoteModal";
 import CTASection from "@/components/sections/CTASection";
 
-export default function ProductsPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All Categories");
+function ProductsContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+
+  // Derive active category from URL search parameter with fallback to "All Categories"
+  const selectedCategory = useMemo(() => {
+    if (categoryParam && productCategories.includes(categoryParam)) {
+      return categoryParam;
+    }
+    return "All Categories";
+  }, [categoryParam]);
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProductForQuote, setSelectedProductForQuote] = useState<Product | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleCategorySelect = (category: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (category === "All Categories") {
+      params.delete("category");
+    } else {
+      params.set("category", category);
+    }
+    const query = params.toString();
+    router.replace(`/products${query ? `?${query}` : ""}`, { scroll: false });
+  };
+
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    router.replace("/products", { scroll: false });
+  };
 
   const filteredProducts = useMemo(() => {
     return productsData.filter((product) => {
@@ -65,7 +93,7 @@ export default function ProductsPage() {
           {productCategories.map((category) => (
             <button
               key={category}
-              onClick={() => setSelectedCategory(category)}
+              onClick={() => handleCategorySelect(category)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold font-manrope transition-all whitespace-nowrap cursor-pointer ${
                 selectedCategory === category
                   ? "bg-primary text-white shadow-sm"
@@ -74,6 +102,18 @@ export default function ProductsPage() {
             >
               {category}
             </button>
+          ))}
+          {plannedCategories.map((category) => (
+            <span
+              key={category}
+              title={`${category} is a planned product line available on custom enterprise request`}
+              className="px-4 py-2 rounded-full text-xs font-semibold font-manrope bg-surface-container/60 border border-outline-variant/20 text-on-surface-variant/60 cursor-not-allowed whitespace-nowrap flex items-center gap-1.5 select-none"
+            >
+              <span>{category}</span>
+              <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-outline-variant/30 text-on-surface-variant">
+                Planned
+              </span>
+            </span>
           ))}
         </div>
       </section>
@@ -96,11 +136,8 @@ export default function ProductsPage() {
               Try adjusting your search criteria or category filter.
             </p>
             <button
-              onClick={() => {
-                setSelectedCategory("All Categories");
-                setSearchQuery("");
-              }}
-              className="mt-4 px-5 py-2 bg-primary text-white rounded-full text-xs font-bold"
+              onClick={handleResetFilters}
+              className="mt-4 px-5 py-2 bg-primary text-white rounded-full text-xs font-bold cursor-pointer"
             >
               Reset Filters
             </button>
@@ -183,5 +220,19 @@ export default function ProductsPage() {
         <CTASection />
       </div>
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="pt-24 pb-16 bg-background min-h-screen flex items-center justify-center">
+          <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <ProductsContent />
+    </Suspense>
   );
 }
