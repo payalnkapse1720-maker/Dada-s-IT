@@ -1,8 +1,13 @@
 import React from "react";
 import { Metadata } from "next";
-import { Factory, Building2, HeartPulse, Building, Briefcase, CheckCircle2, ArrowRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import {
+  Factory,
+  Building2,
+  HeartPulse,
+  Building,
+  Briefcase,
+  ArrowRight,
+} from "lucide-react";
 import { industriesData } from "@/data/industries";
 import CTASection from "@/components/sections/CTASection";
 
@@ -24,7 +29,7 @@ export default function IndustriesPage() {
   return (
     <div className="pt-24 pb-16 bg-background">
       {/* Header */}
-      <section className="py-16 px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto text-center">
+      <section className="py-12 md:py-16 px-4 sm:px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4 font-manrope">
           <Building2 className="w-3.5 h-3.5" />
           <span>Sector-Specific Capabilities</span>
@@ -37,82 +42,50 @@ export default function IndustriesPage() {
         </p>
       </section>
 
-      {/* Industries Detailed List */}
-      <section className="px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto space-y-12">
-        {industriesData.map((ind, idx) => {
-          const Icon = iconMap[ind.icon] || Factory;
-          const isReversed = idx % 2 === 1;
+      {/* Explore Our Industry Expertise — Direct 5-Card Grid */}
+      <section
+        aria-labelledby="explore-industry-expertise"
+        className="px-4 sm:px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto mb-14 md:mb-20"
+      >
+        <div className="text-center mb-8 md:mb-10">
+          <h2
+            id="explore-industry-expertise"
+            className="text-2xl sm:text-3xl font-extrabold text-on-surface font-manrope tracking-tight"
+          >
+            Explore Our Industry Expertise
+          </h2>
+        </div>
 
-          return (
-            <div
-              key={ind.id}
-              className="surface-card rounded-3xl p-8 md:p-12 border border-outline-variant/30 overflow-hidden"
-            >
-              <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center ${
-                isReversed ? "lg:flex-row-reverse" : ""
-              }`}>
-                {/* Content */}
-                <div className={`space-y-6 ${isReversed ? "lg:col-span-7 lg:order-2" : "lg:col-span-7"}`}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-secondary">
-                        Industry Vertical
-                      </span>
-                      <h2 className="text-2xl md:text-3xl font-extrabold text-on-surface font-manrope">
-                        {ind.name}
-                      </h2>
-                    </div>
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 max-w-6xl mx-auto">
+          {industriesData.map((ind) => {
+            const CardIcon = iconMap[ind.icon] || Factory;
+
+            return (
+              <a
+                key={ind.id}
+                href={`#${ind.slug}`}
+                className="group surface-card rounded-2xl p-3.5 sm:p-5 border border-outline-variant/30 flex flex-col justify-between h-full hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <div>
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                    <CardIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-
-                  <h3 className="text-lg font-bold text-primary font-manrope">
-                    {ind.headline}
+                  <h3 className="text-xs sm:text-sm lg:text-base font-bold text-on-surface font-manrope leading-snug group-hover:text-primary transition-colors break-words">
+                    {ind.name}
                   </h3>
-
-                  <p className="text-on-surface-variant text-sm md:text-base leading-relaxed">
-                    {ind.description}
+                  <p className="text-[11px] sm:text-xs text-on-surface-variant mt-1.5 leading-relaxed">
+                    {ind.headline}
                   </p>
-
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-on-surface block font-manrope">
-                      Core Compliance &amp; Engineering Solutions:
-                    </span>
-                    {ind.keyBenefits.map((benefit, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2 text-xs md:text-sm text-on-surface-variant">
-                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="pt-2">
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full text-xs font-bold font-manrope hover:bg-primary/90 transition-all shadow-xs"
-                    >
-                      <span>Request {ind.name} Consultation</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
                 </div>
 
-                {/* Image */}
-                <div className={`relative h-72 md:h-96 rounded-2xl overflow-hidden bg-surface-container ${
-                  isReversed ? "lg:col-span-5 lg:order-1" : "lg:col-span-5"
-                }`}>
-                  <Image
-                    src={ind.image}
-                    alt={ind.name}
-                    fill
-                    className="object-cover"
-                  />
+                <div className="mt-4 pt-3 border-t border-outline-variant/20 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-primary font-manrope">
+                  <span>Explore Solutions</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </div>
-              </div>
-            </div>
-          );
-        })}
+              </a>
+            );
+          })}
+        </div>
       </section>
 
       {/* CTA */}

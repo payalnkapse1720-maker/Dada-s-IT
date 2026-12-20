@@ -29,6 +29,21 @@ export interface Product {
   badge?: string;
 }
 
+export interface ProductSubcategory {
+  name: string;
+  items: string[];
+}
+
+export interface ProductMasterCategory {
+  id: string;
+  number: string;
+  name: string;
+  shortTitle: string;
+  scope: string;
+  icon: string;
+  subcategories: ProductSubcategory[];
+}
+
 export interface Project {
   id: string;
   title: string;

@@ -34,8 +34,12 @@ export default function IndustriesSection() {
         </p>
       </div>
 
-      {/* Industry Tabs */}
-      <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-4 mb-12 no-scrollbar">
+      {/* Industry Vertical Cards */}
+      <div
+        role="tablist"
+        aria-label="Industry verticals"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-10 sm:mb-12"
+      >
         {industriesData.map((ind, idx) => {
           const TabIcon = iconMap[ind.icon] || Factory;
           const isActive = activeTab === idx;
@@ -43,22 +47,47 @@ export default function IndustriesSection() {
           return (
             <button
               key={ind.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveTab(idx)}
-              className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold font-manrope transition-all whitespace-nowrap cursor-pointer ${
-                isActive
-                  ? "bg-primary text-white shadow-md -translate-y-0.5"
-                  : "bg-surface-card border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container"
-              }`}
+              className={`group flex flex-col items-start justify-between text-left p-3.5 sm:p-4 lg:p-5 rounded-2xl border transition-all duration-200 cursor-pointer h-full min-h-[104px] sm:min-h-[118px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+                  ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 -translate-y-0.5 ring-2 ring-primary/20"
+                  : "bg-white border-outline-variant/40 text-on-surface shadow-xs hover:border-primary/40 hover:bg-surface-container-low/60 hover:shadow-md hover:-translate-y-0.5"
+                }`}
             >
-              <TabIcon className="w-4 h-4" />
-              <span>{ind.name}</span>
+              <div className="w-full flex items-center justify-between mb-3">
+                <div
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${isActive
+                      ? "bg-white/15 text-white"
+                      : "bg-primary/10 text-primary group-hover:bg-primary/15"
+                    }`}
+                >
+                  <TabIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full bg-primary-fixed shrink-0"
+                  />
+                )}
+              </div>
+              <span
+                className={`text-xs sm:text-[13px] font-bold font-manrope leading-snug break-words ${isActive ? "text-white" : "text-on-surface group-hover:text-primary transition-colors"
+                  }`}
+              >
+                {ind.name}
+              </span>
             </button>
           );
         })}
       </div>
 
       {/* Active Tab Showcase Card */}
-      <div className="surface-card rounded-3xl p-8 md:p-12 border border-outline-variant/30 overflow-hidden relative">
+      <div
+        role="tabpanel"
+        className="surface-card rounded-3xl p-8 md:p-12 border border-outline-variant/30 overflow-hidden relative"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Text Content */}
           <div className="space-y-6">

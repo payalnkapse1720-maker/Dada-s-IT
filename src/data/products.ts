@@ -1,4 +1,4 @@
-import { Product } from "@/types";
+import { Product, ProductMasterCategory } from "@/types";
 
 export const productCategories = [
   "All Categories",
@@ -181,4 +181,583 @@ export const productsData: Product[] = [
       "Monitoring": "SNMP Card for Remote Network Health Alerts"
     }
   }
+];
+
+export const productMasterCategories: ProductMasterCategory[] = [
+  {
+    id: "cctv-surveillance",
+    number: "01",
+    name: "CCTV & Surveillance Products",
+    shortTitle: "CCTV & Surveillance",
+    scope: "Cameras, DVR, NVR and accessories",
+    icon: "Video",
+    subcategories: [
+      {
+        name: "CCTV Cameras",
+        items: [
+          "Dome Camera",
+          "Bullet Camera",
+          "PTZ Camera",
+          "IP Camera",
+          "Wi-Fi Camera",
+          "HD Analog Camera",
+          "Fisheye Camera",
+          "Thermal Camera",
+          "ANPR Camera",
+        ],
+      },
+      {
+        name: "Recording Devices",
+        items: ["DVR", "NVR", "XVR", "Hybrid DVR", "Network Video Recorder"],
+      },
+      {
+        name: "Storage",
+        items: ["Surveillance HDD", "NAS Storage", "SSD", "Memory Cards"],
+      },
+      {
+        name: "Power Accessories",
+        items: [
+          "CCTV SMPS",
+          "Individual Power Adapter",
+          "UPS",
+          "DC Power Supply",
+          "Power Distribution Box",
+        ],
+      },
+      {
+        name: "Connectors",
+        items: ["BNC Connector", "DC Connector", "RJ45 Connector", "RCA Connector"],
+      },
+      {
+        name: "Transmission",
+        items: ["Video Balun", "PoE Extender", "HDMI Extender", "Fiber Media Converter"],
+      },
+      {
+        name: "Cables",
+        items: ["CCTV Coaxial Cable", "RG59 Cable", "Cat5e", "Cat6", "Fiber Optic Cable"],
+      },
+      {
+        name: "Mounting & Installation",
+        items: [
+          "Camera Junction Box",
+          "Camera Stand",
+          "Pole Mount",
+          "Wall Mount",
+          "Ceiling Mount",
+          "Camera Housing",
+        ],
+      },
+      {
+        name: "Monitoring & Accessories",
+        items: [
+          "CCTV Monitor",
+          "LED Display",
+          "Video Wall",
+          "Microphone",
+          "CCTV Tester",
+          "IR Illuminator",
+          "Network Surge Protector",
+        ],
+      },
+    ],
+  },
+  {
+    id: "computers-laptops",
+    number: "02",
+    name: "Computers, Laptops & Components",
+    shortTitle: "Computers & Laptops",
+    scope: "Desktops, laptops and components",
+    icon: "Laptop",
+    subcategories: [
+      {
+        name: "Computers",
+        items: ["Desktop PC", "All-in-One PC", "Workstation", "Mini PC", "Thin Client"],
+      },
+      {
+        name: "Laptops",
+        items: ["Business Laptop", "Gaming Laptop", "Professional Laptop", "Rugged Laptop"],
+      },
+      {
+        name: "Processors",
+        items: ["Intel Core Processors", "AMD Ryzen Processors"],
+      },
+      {
+        name: "Motherboards",
+        items: ["Desktop Motherboard", "Workstation Motherboard", "Server Motherboard"],
+      },
+      {
+        name: "Memory",
+        items: ["DDR4 RAM", "DDR5 RAM", "Laptop RAM", "Server ECC RAM"],
+      },
+      {
+        name: "Storage",
+        items: ["HDD", "SATA SSD", "NVMe SSD", "External HDD", "External SSD"],
+      },
+      {
+        name: "Graphics",
+        items: ["NVIDIA GPU", "AMD GPU", "Professional Graphics Card"],
+      },
+      {
+        name: "Displays",
+        items: ["LED Monitor", "IPS Monitor", "4K Monitor", "Ultrawide Monitor"],
+      },
+      {
+        name: "Input & Output",
+        items: [
+          "Keyboard",
+          "Mouse",
+          "Wireless Keyboard",
+          "Mouse Combo",
+          "Drawing Tablet",
+          "Webcam",
+          "Headset",
+          "Speakers",
+        ],
+      },
+      {
+        name: "Printing",
+        items: ["Laser Printer", "Inkjet Printer", "Multifunction Printer", "Barcode Printer"],
+      },
+      {
+        name: "Accessories & Power",
+        items: [
+          "USB Hub",
+          "Docking Station",
+          "Laptop Stand",
+          "Desktop SMPS",
+          "Laptop Adapter",
+          "Laptop Battery",
+          "UPS",
+        ],
+      },
+    ],
+  },
+  {
+    id: "networking-products",
+    number: "03",
+    name: "Networking Products",
+    shortTitle: "Networking Equipment",
+    scope: "Routers, switches, Wi-Fi and fiber",
+    icon: "Router",
+    subcategories: [
+      {
+        name: "Routers",
+        items: ["Enterprise Router", "Wi-Fi Router", "Broadband Router", "Multi-WAN Router"],
+      },
+      {
+        name: "Switches",
+        items: [
+          "Managed Switch",
+          "Unmanaged Switch",
+          "PoE Switch",
+          "Layer 2 Switch",
+          "Layer 3 Switch",
+        ],
+      },
+      {
+        name: "Wireless Networking",
+        items: [
+          "Wi-Fi Access Point",
+          "Outdoor Access Point",
+          "Mesh Wi-Fi System",
+          "Wireless Controller",
+        ],
+      },
+      {
+        name: "Network Security",
+        items: ["Hardware Firewall", "UTM Appliance", "VPN Gateway"],
+      },
+      {
+        name: "Fiber Optic Equipment",
+        items: [
+          "Fiber Patch Cord",
+          "Fiber Patch Panel",
+          "ODF",
+          "SFP Module",
+          "SFP+ Module",
+          "Fiber Media Converter",
+        ],
+      },
+      {
+        name: "Structured Cabling",
+        items: [
+          "Cat5e",
+          "Cat6",
+          "Cat6A",
+          "Cat7",
+          "Fiber Optic Cable",
+          "Patch Panel",
+          "Keystone Jack",
+          "Faceplate",
+          "I/O Box",
+        ],
+      },
+      {
+        name: "Racks & Connectivity",
+        items: [
+          "Server Rack",
+          "Network Rack",
+          "Wall-Mount Rack",
+          "Floor-Standing Rack",
+          "PoE Injector",
+          "PoE Splitter",
+          "Network Adapter",
+        ],
+      },
+      {
+        name: "Testing Tools",
+        items: ["LAN Tester", "Cable Certifier", "Fiber OTDR", "Crimping Tool"],
+      },
+    ],
+  },
+  {
+    id: "telecom-communication",
+    number: "04",
+    name: "Telecom & Communication Products",
+    shortTitle: "Telecom & Communication",
+    scope: "IP-PBX, IP phones and intercoms",
+    icon: "Phone",
+    subcategories: [
+      {
+        name: "Telephony Systems",
+        items: [
+          "IP-PBX System",
+          "Analog PBX System",
+          "IP Phone",
+          "Analog Landline Phone",
+          "VoIP Gateway",
+          "GSM Gateway",
+          "SIP Trunk Gateway",
+        ],
+      },
+      {
+        name: "Intercom & Door Communication",
+        items: ["Intercom System", "Video Door Phone", "Multi-Apartment Video Door Phone"],
+      },
+      {
+        name: "Conferencing",
+        items: [
+          "Conference Phone",
+          "Video Conferencing Camera",
+          "Conference Room Speakerphone",
+          "Headset",
+        ],
+      },
+      {
+        name: "Broadband & Optical Devices",
+        items: ["ONT Device", "Optical Network Terminal", "Modem", "Broadband Router"],
+      },
+      {
+        name: "Telecom Accessories",
+        items: ["Telephone Exchange Accessories", "Telecom Batteries", "Communication Cables"],
+      },
+    ],
+  },
+  {
+    id: "biometric-access-control",
+    number: "05",
+    name: "Biometric, Access Control & Security Products",
+    shortTitle: "Biometric & Access Control",
+    scope: "Attendance, locks and access systems",
+    icon: "Fingerprint",
+    subcategories: [
+      {
+        name: "Biometric Devices",
+        items: [
+          "Fingerprint Attendance Machine",
+          "Face Recognition Machine",
+          "Biometric Door Controller",
+        ],
+      },
+      {
+        name: "Readers & Controllers",
+        items: [
+          "RFID Card Reader",
+          "Smart Card Reader",
+          "Access Control Panel",
+          "Visitor Management Terminal",
+        ],
+      },
+      {
+        name: "Door Hardware",
+        items: [
+          "Electromagnetic Lock",
+          "Electric Strike Lock",
+          "RFID Card",
+          "RFID Key Fob",
+          "Exit Button",
+          "Door Sensor",
+        ],
+      },
+      {
+        name: "Physical Access Systems",
+        items: ["Turnstile Gate", "Flap Barrier", "Boom Barrier", "Automatic Gate"],
+      },
+      {
+        name: "Security & Intrusion Detection",
+        items: [
+          "Security Alarm Panel",
+          "Motion Sensor",
+          "Glass Break Sensor",
+          "Panic Button",
+          "Intrusion Detection System",
+        ],
+      },
+      {
+        name: "Software",
+        items: [
+          "Time Attendance Software",
+          "Access Control Software",
+          "Visitor Management Software",
+        ],
+      },
+    ],
+  },
+  {
+    id: "automation-bms",
+    number: "06",
+    name: "Automation & Building Management Products",
+    shortTitle: "Automation & BMS",
+    scope: "PLC, sensors and building automation",
+    icon: "Cpu",
+    subcategories: [
+      {
+        name: "Industrial Automation",
+        items: ["PLC", "HMI", "Industrial Controller", "VFD", "Servo Drive"],
+      },
+      {
+        name: "Sensors",
+        items: [
+          "Motion Sensor",
+          "Temperature Sensor",
+          "Humidity Sensor",
+          "Proximity Sensor",
+          "Smoke Sensor",
+        ],
+      },
+      {
+        name: "Smart Building",
+        items: ["Smart Switch", "Smart Relay", "Smart Controller", "Smart Thermostat"],
+      },
+      {
+        name: "Access Automation",
+        items: ["Automatic Door Controller", "Sliding Door Motor", "Boom Barrier Controller"],
+      },
+      {
+        name: "Building Management",
+        items: ["BMS Controller", "HVAC Controller", "Energy Monitoring Device"],
+      },
+      {
+        name: "Industrial Control & Safety",
+        items: [
+          "Control Panel",
+          "Relay Module",
+          "Timer",
+          "Contactor",
+          "Industrial Alarm System",
+          "Emergency Stop Switch",
+          "Safety Sensor",
+        ],
+      },
+      {
+        name: "Monitoring",
+        items: ["Energy Meter", "Smart Meter", "Remote Monitoring Unit"],
+      },
+    ],
+  },
+  {
+    id: "servers-storage-datacentre",
+    number: "07",
+    name: "Servers, Storage & Data Centre Products",
+    shortTitle: "Servers & Data Storage",
+    scope: "Servers, NAS, SAN and data centres",
+    icon: "Server",
+    subcategories: [
+      {
+        name: "Servers",
+        items: [
+          "Tower Server",
+          "Rack Server",
+          "Blade Server",
+          "GPU Server",
+          "Server Motherboard",
+          "Server Processor",
+          "ECC RAM",
+        ],
+      },
+      {
+        name: "Server Components",
+        items: [
+          "RAID Controller",
+          "Enterprise HDD",
+          "Enterprise SSD",
+          "Server Rails",
+          "Rack Cable Manager",
+        ],
+      },
+      {
+        name: "Storage Systems",
+        items: ["NAS Device", "SAN Storage System", "Network Attached Storage Drives"],
+      },
+      {
+        name: "Data Centre Infrastructure",
+        items: [
+          "Server Rack",
+          "Rack Cabinet",
+          "Rack Cooling Fan",
+          "Rack PDU",
+          "KVM Switch",
+          "Console Drawer",
+          "Data Centre Patch Panel",
+        ],
+      },
+    ],
+  },
+  {
+    id: "power-backup-electrical",
+    number: "08",
+    name: "Power Backup & Electrical Products",
+    shortTitle: "Power & UPS Equipment",
+    scope: "UPS, batteries and power protection",
+    icon: "Zap",
+    subcategories: [
+      {
+        name: "UPS Systems",
+        items: [
+          "Online UPS",
+          "Offline UPS",
+          "Line Interactive UPS",
+          "Rack-Mount UPS",
+          "Industrial UPS",
+        ],
+      },
+      {
+        name: "Battery & Backup",
+        items: ["UPS Battery", "Battery Bank", "Inverter", "Battery Management System"],
+      },
+      {
+        name: "Power Protection",
+        items: [
+          "Servo Voltage Stabilizer",
+          "Automatic Voltage Regulator",
+          "Surge Protection Device",
+          "Isolation Transformer",
+        ],
+      },
+      {
+        name: "Power Distribution",
+        items: ["Power Distribution Unit (PDU)", "Rack PDU", "SMPS", "DC Power Supply"],
+      },
+      {
+        name: "Renewable Power",
+        items: ["Solar Inverter", "Solar Panel"],
+      },
+    ],
+  },
+  {
+    id: "software-it-licensing",
+    number: "09",
+    name: "Software & IT Licensing Products",
+    shortTitle: "Software & Licences",
+    scope: "Security, server and business software",
+    icon: "ShieldCheck",
+    subcategories: [
+      {
+        name: "Operating Systems",
+        items: ["Microsoft Windows", "Windows Server", "Enterprise Linux Distributions"],
+      },
+      {
+        name: "Office & Productivity",
+        items: ["Microsoft 365", "Office Productivity Suites"],
+      },
+      {
+        name: "Cybersecurity",
+        items: ["Antivirus", "Endpoint Protection", "EDR", "XDR"],
+      },
+      {
+        name: "Network Management",
+        items: ["Network Monitoring Software", "Firewall Management Software", "VPN Software"],
+      },
+      {
+        name: "Server & Virtualization",
+        items: ["Server Management Software", "Virtualization Software", "Backup Software"],
+      },
+      {
+        name: "Database",
+        items: ["SQL Database Licences", "Database Management Systems"],
+      },
+      {
+        name: "CCTV & Physical Security",
+        items: [
+          "Video Management Software (VMS)",
+          "Video Analytics",
+          "Attendance Management Software",
+          "Access Control Software",
+        ],
+      },
+      {
+        name: "Backup & Cloud",
+        items: [
+          "Cloud Backup",
+          "Disaster Recovery Software",
+          "Cloud Storage",
+          "Cloud Infrastructure Subscriptions",
+        ],
+      },
+      {
+        name: "Business & Support",
+        items: [
+          "ERP",
+          "CRM",
+          "Asset Management Software",
+          "Remote Desktop",
+          "Remote IT Management Software",
+        ],
+      },
+    ],
+  },
+  {
+    id: "it-accessories-tools",
+    number: "10",
+    name: "IT Accessories, Tools & Installation Materials",
+    shortTitle: "IT Accessories & Tools",
+    scope: "Cables, connectors and installation tools",
+    icon: "Wrench",
+    subcategories: [
+      {
+        name: "Cables",
+        items: [
+          "Ethernet Patch Cord",
+          "HDMI Cable",
+          "DisplayPort Cable",
+          "USB Cable",
+          "VGA Cable",
+          "Fiber Patch Cord",
+        ],
+      },
+      {
+        name: "Cable Management",
+        items: ["Cable Tie", "Cable Tray", "Cable Duct", "PVC Conduit", "Junction Box"],
+      },
+      {
+        name: "Network Installation Accessories",
+        items: ["Patch Panel", "Keystone Jack", "Wall Plate", "Rack Shelf", "Rack Screw"],
+      },
+      {
+        name: "Technician Tools",
+        items: [
+          "Crimping Tool",
+          "Punch Down Tool",
+          "Cable Stripper",
+          "Network Tester",
+          "Fiber Splicing Machine",
+          "Label Printer",
+        ],
+      },
+      {
+        name: "Maintenance & Safety",
+        items: ["Thermal Paste", "Cleaning Kit", "Anti-Static Equipment"],
+      },
+    ],
+  },
 ];
