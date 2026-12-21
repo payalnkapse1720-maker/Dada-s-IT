@@ -6,7 +6,15 @@ import Link from "next/link";
 import { ArrowRight, Factory, Building2, HeartPulse, Building, Briefcase, CheckCircle2 } from "lucide-react";
 import { industriesData } from "@/data/industries";
 
-export default function IndustriesSection() {
+interface IndustriesSectionProps {
+  limit?: number;
+  showExploreLink?: boolean;
+}
+
+export default function IndustriesSection({
+  limit,
+  showExploreLink = false,
+}: IndustriesSectionProps) {
   const [activeTab, setActiveTab] = useState(0);
 
   const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -17,7 +25,8 @@ export default function IndustriesSection() {
     Briefcase,
   };
 
-  const currentIndustry = industriesData[activeTab];
+  const displayedIndustries = limit ? industriesData.slice(0, limit) : industriesData;
+  const currentIndustry = displayedIndustries[activeTab] || displayedIndustries[0];
   const Icon = iconMap[currentIndustry.icon] || Factory;
 
   return (
@@ -38,9 +47,13 @@ export default function IndustriesSection() {
       <div
         role="tablist"
         aria-label="Industry verticals"
-        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-10 sm:mb-12"
+        className={
+          limit && limit <= 3
+            ? "grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 max-w-5xl mx-auto mb-6"
+            : "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 mb-10 sm:mb-12"
+        }
       >
-        {industriesData.map((ind, idx) => {
+        {displayedIndustries.map((ind, idx) => {
           const TabIcon = iconMap[ind.icon] || Factory;
           const isActive = activeTab === idx;
 
@@ -51,7 +64,7 @@ export default function IndustriesSection() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(idx)}
-              className={`group flex flex-col items-start justify-between text-left p-3.5 sm:p-4 lg:p-5 rounded-2xl border transition-all duration-200 cursor-pointer h-full min-h-[104px] sm:min-h-[118px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+              className={`group flex flex-col items-start justify-between text-left p-3.5 sm:p-4 md:p-3.5 lg:p-5 rounded-2xl border transition-all duration-200 cursor-pointer h-full min-h-[104px] sm:min-h-[118px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
                   ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 -translate-y-0.5 ring-2 ring-primary/20"
                   : "bg-white border-outline-variant/40 text-on-surface shadow-xs hover:border-primary/40 hover:bg-surface-container-low/60 hover:shadow-md hover:-translate-y-0.5"
                 }`}
@@ -82,6 +95,19 @@ export default function IndustriesSection() {
           );
         })}
       </div>
+
+      {/* Explore Other Industries Option (only on Home preview) */}
+      {showExploreLink && (
+        <div className="flex justify-center mb-10 sm:mb-12">
+          <Link
+            href="/industries"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary/10 hover:bg-primary text-primary hover:text-white font-manrope font-bold text-xs sm:text-sm transition-colors group"
+          >
+            <span>Explore Other Industries</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
+      )}
 
       {/* Active Tab Showcase Card */}
       <div

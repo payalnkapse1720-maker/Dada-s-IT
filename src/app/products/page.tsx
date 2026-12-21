@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Metadata } from "next";
 import ProductCategoriesGrid from "@/components/sections/ProductCategoriesGrid";
 import CTASection from "@/components/sections/CTASection";
@@ -12,7 +12,15 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <div className="pt-20 pb-12 min-h-screen w-full bg-white">
-      <ProductCategoriesGrid />
+      <Suspense
+        fallback={
+          <div className="py-24 bg-white flex items-center justify-center">
+            <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        }
+      >
+        <ProductCategoriesGrid />
+      </Suspense>
       <div className="bg-white">
         <CTASection />
       </div>

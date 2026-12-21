@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import HeroSection from "@/components/sections/HeroSection";
 import MarqueeSection from "@/components/sections/MarqueeSection";
 import StatsSection from "@/components/sections/StatsSection";
@@ -6,7 +6,6 @@ import FeaturedProducts from "@/components/sections/FeaturedProducts";
 import ProjectsMasonry from "@/components/sections/ProjectsMasonry";
 import IndustriesSection from "@/components/sections/IndustriesSection";
 import ProcessSection from "@/components/sections/ProcessSection";
-import FAQSection from "@/components/sections/FAQSection";
 import CTASection from "@/components/sections/CTASection";
 
 export default function HomePage() {
@@ -16,10 +15,11 @@ export default function HomePage() {
       <MarqueeSection />
       <StatsSection />
       <FeaturedProducts />
-      <ProjectsMasonry limit={6} showFilter={false} />
-      <IndustriesSection />
+      <Suspense fallback={null}>
+        <ProjectsMasonry limit={3} showFilter={false} showDescription={false} isHomePreview={true} />
+      </Suspense>
+      <IndustriesSection limit={3} showExploreLink={true} />
       <ProcessSection />
-      <FAQSection />
       <CTASection />
     </>
   );

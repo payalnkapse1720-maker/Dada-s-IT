@@ -3,15 +3,111 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, FolderGit2, CheckCircle2, Building, ExternalLink } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { ArrowRight, ArrowUp, FolderGit2, Building, ExternalLink } from "lucide-react";
 import { projectsData } from "@/data/projects";
 
 interface ProjectsMasonryProps {
   showFilter?: boolean;
+  showDescription?: boolean;
   limit?: number;
+  isHomePreview?: boolean;
 }
 
-export default function ProjectsMasonry({ showFilter = true, limit }: ProjectsMasonryProps) {
+export default function ProjectsMasonry({
+  showFilter = true,
+  showDescription = true,
+  limit = 3,
+  isHomePreview = false,
+}: ProjectsMasonryProps) {
+  if (isHomePreview) {
+    return (
+      <ProjectsMasonryView
+        showFilter={showFilter}
+        showDescription={showDescription}
+        limit={limit}
+        isHomePreview={true}
+        showAll={false}
+      />
+    );
+  }
+
+  return (
+    <ProjectsMasonryInteractive
+      showFilter={showFilter}
+      showDescription={showDescription}
+      limit={limit}
+    />
+  );
+}
+
+function ProjectsMasonryInteractive({
+  showFilter,
+  showDescription,
+  limit,
+}: {
+  showFilter: boolean;
+  showDescription: boolean;
+  limit: number;
+}) {
+  const searchParams = useSearchParams();
+  const initialViewAll = searchParams.get("view") === "all";
+
+  return (
+    <ProjectsMasonryInteractiveInner
+      key={initialViewAll ? "all" : "limited"}
+      showFilter={showFilter}
+      showDescription={showDescription}
+      limit={limit}
+      initialViewAll={initialViewAll}
+    />
+  );
+}
+
+function ProjectsMasonryInteractiveInner({
+  showFilter,
+  showDescription,
+  limit,
+  initialViewAll,
+}: {
+  showFilter: boolean;
+  showDescription: boolean;
+  limit: number;
+  initialViewAll: boolean;
+}) {
+  const [showAll, setShowAll] = useState(initialViewAll);
+
+  const handleToggleAll = () => {
+    setShowAll((prev) => !prev);
+  };
+
+  return (
+    <ProjectsMasonryView
+      showFilter={showFilter}
+      showDescription={showDescription}
+      limit={limit}
+      isHomePreview={false}
+      showAll={showAll}
+      onToggleAll={handleToggleAll}
+    />
+  );
+}
+
+function ProjectsMasonryView({
+  showFilter,
+  showDescription,
+  limit,
+  isHomePreview,
+  showAll,
+  onToggleAll,
+}: {
+  showFilter: boolean;
+  showDescription: boolean;
+  limit: number;
+  isHomePreview: boolean;
+  showAll: boolean;
+  onToggleAll?: () => void;
+}) {
   const [selectedTag, setSelectedTag] = useState("All");
 
   const tags = ["All", "Manufacturing", "Public Infrastructure", "Engineering", "Corporate", "Residential", "Construction"];
@@ -21,7 +117,10 @@ export default function ProjectsMasonry({ showFilter = true, limit }: ProjectsMa
     return p.tag === selectedTag;
   });
 
-  const displayedProjects = limit ? filteredProjects.slice(0, limit) : filteredProjects;
+  const displayedProjects =
+    isHomePreview || !showAll ? filteredProjects.slice(0, limit) : filteredProjects;
+
+  const hasMoreToShow = filteredProjects.length > limit;
 
   return (
     <section className="py-24 px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto bg-background">
@@ -33,20 +132,42 @@ export default function ProjectsMasonry({ showFilter = true, limit }: ProjectsMa
             <span>Proven Deployments</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-on-surface font-manrope tracking-tight">
-            Featured <span className="gradient-text">Case Studies</span>
+            <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-on-surface-variant text-base md:text-lg mt-2 max-w-xl">
             Real-world enterprise installations engineered for durability, zero downtime, and mission-critical performance.
           </p>
         </div>
 
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 text-primary font-manrope font-bold text-sm hover:translate-x-1 transition-transform group shrink-0"
-        >
-          <span>View All Client Engagements</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        {isHomePreview ? (
+          <Link
+            href="/projects?view=all"
+            className="inline-flex items-center gap-2 text-primary font-manrope font-bold text-sm hover:translate-x-1 transition-transform group shrink-0"
+          >
+            <span>View All Client Engagements</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        ) : (
+          hasMoreToShow && (
+            <button
+              type="button"
+              onClick={onToggleAll}
+              className="inline-flex items-center gap-2 text-primary font-manrope font-bold text-sm hover:translate-x-1 transition-transform group shrink-0 cursor-pointer"
+            >
+              {showAll ? (
+                <>
+                  <span>Show Top {limit} Client Engagements</span>
+                  <ArrowUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  <span>View All Client Engagements</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          )
+        )}
       </div>
 
       {/* Filter Tabs */}
@@ -73,7 +194,8 @@ export default function ProjectsMasonry({ showFilter = true, limit }: ProjectsMa
         {displayedProjects.map((project) => (
           <div
             key={project.id}
-            className="surface-card rounded-3xl overflow-hidden flex flex-col justify-between hover-lift group border border-outline-variant/30"
+            id={project.id}
+            className="surface-card rounded-3xl overflow-hidden flex flex-col justify-between hover-lift group border border-outline-variant/30 scroll-mt-28"
           >
             <div>
               {/* Image Container */}
@@ -104,16 +226,18 @@ export default function ProjectsMasonry({ showFilter = true, limit }: ProjectsMa
                   <span>{project.industry}</span>
                 </div>
 
-                <h3 className="text-xl font-bold text-on-surface font-manrope mb-3 leading-snug group-hover:text-primary transition-colors">
+                <h3 className="text-xl font-bold text-on-surface font-manrope leading-snug group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
 
-                <p className="text-on-surface-variant text-sm line-clamp-3 leading-relaxed mb-6">
-                  {project.description}
-                </p>
+                {showDescription && (
+                  <p className="text-on-surface-variant text-sm leading-relaxed mt-3">
+                    {project.description}
+                  </p>
+                )}
 
                 {/* Metrics Highlight */}
-                <div className="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/20 mb-6">
+                <div className="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-surface-container-low border border-outline-variant/20 mt-6">
                   {project.metrics.map((metric, mIdx) => (
                     <div key={mIdx} className="text-center">
                       <div className="text-xs font-extrabold text-primary font-manrope">
@@ -131,7 +255,7 @@ export default function ProjectsMasonry({ showFilter = true, limit }: ProjectsMa
             {/* Bottom Actions */}
             <div className="px-6 md:px-8 pb-6 pt-0">
               <Link
-                href="/projects"
+                href={`/projects#${project.id}`}
                 className="w-full py-2.5 px-4 rounded-xl bg-surface-container hover:bg-primary hover:text-white text-on-surface text-xs font-bold font-manrope transition-colors flex items-center justify-center gap-2 group/btn"
               >
                 <span>Read Full Case Study</span>

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { Mail, Phone, MapPin, Clock, ShieldCheck, CheckCircle2, Headphones } from "lucide-react";
 import ConsultationForm from "@/components/forms/ConsultationForm";
+import FAQSection from "@/components/sections/FAQSection";
 import { businessInfo } from "@/data/business-info";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pt-24 pb-16 bg-background">
+    <div className="pt-24 pb-8 bg-background">
       {/* Header */}
       <section className="py-16 px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4 font-manrope">
@@ -29,7 +30,7 @@ export default function ContactPage() {
       </section>
 
       {/* Split Section: Details & Form */}
-      <section className="px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto mb-16">
+      <section className="px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto mb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: HQ Details, Response Promise, Map */}
           <div className="lg:col-span-5 space-y-8">
@@ -142,6 +143,9 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Frequently Asked Questions */}
+      <FAQSection />
     </div>
   );
 }
