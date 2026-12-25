@@ -8,25 +8,12 @@ import {
   Menu,
   X,
   Search,
-  ChevronDown,
   ChevronRight,
-  ArrowRight,
   Phone,
   Mail,
   MapPin,
   User,
-  Video,
-  Server,
-  Globe,
-  Router,
-  Fingerprint,
-  Headphones,
   ShieldCheck,
-  Factory,
-  Building2,
-  HeartPulse,
-  Building,
-  Briefcase,
 } from "lucide-react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { businessInfo } from "@/data/business-info";
@@ -35,85 +22,9 @@ interface NavbarProps {
   onOpenSearch?: () => void;
 }
 
-type DropdownKey = "services" | "industries" | null;
-
-const serviceMenuItems = [
-  {
-    title: "IT Infrastructure & Networking",
-    desc: "Cat6A/Fiber optic cabling, core switching & rack dressing",
-    href: "/services/it-infrastructure",
-    icon: Router,
-  },
-  {
-    title: "4K CCTV & AI Surveillance",
-    desc: "Perimeter monitoring, central command & ANPR cameras",
-    href: "/services/cctv-security",
-    icon: Video,
-  },
-  {
-    title: "Access Control & Biometrics",
-    desc: "Multi-door controllers, turnstiles & ERP integration",
-    href: "/services/access-control",
-    icon: Fingerprint,
-  },
-  {
-    title: "Managed IT & Facility AMC",
-    desc: "On-site resident engineers, 24/7 SLAs & proactive repairs",
-    href: "/services/managed-it-amc",
-    icon: Headphones,
-  },
-  {
-    title: "Server Sales, Deployment & Storage",
-    desc: "Rack/tower servers, SAN/NAS arrays & virtualization",
-    href: "/services/server-sales-services",
-    icon: Server,
-  },
-  {
-    title: "Cloud & Digital Solutions",
-    desc: "Hybrid cloud migration, custom portals & server setups",
-    href: "/services/cloud-digital",
-    icon: Globe,
-  },
-];
-
-const industryMenuItems = [
-  {
-    title: "Heavy Manufacturing & Industrial",
-    desc: "EMI-immune fiber backbones, IP67 rugged cameras & plant IT",
-    href: "/industries",
-    icon: Factory,
-  },
-  {
-    title: "Banking, Financial & Data Rooms",
-    desc: "RBI-compliant access control, dual-redundant power & CCTV",
-    href: "/industries",
-    icon: Building2,
-  },
-  {
-    title: "Hospitals & Healthcare Facilities",
-    desc: "Zero-latency medical imaging networks & biometric security",
-    href: "/industries",
-    icon: HeartPulse,
-  },
-  {
-    title: "Commercial Parks & Townships",
-    desc: "Smart IP intercoms, boom barrier ANPR & campus WiFi",
-    href: "/industries",
-    icon: Building,
-  },
-  {
-    title: "Corporate Headquarters & IT Parks",
-    desc: "High-density enterprise Wi-Fi, SD-WAN & full ITFMS support",
-    href: "/industries",
-    icon: Briefcase,
-  },
-];
-
 export default function Navbar({ onOpenSearch }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
-  const [expandedMobileSection, setExpandedMobileSection] = useState<string | null>(null);
 
   const pathname = usePathname();
 
@@ -143,12 +54,9 @@ export default function Navbar({ onOpenSearch }: NavbarProps) {
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setMobileMenuOpen(false);
-    setActiveDropdown(null);
-    setExpandedMobileSection(null);
   }
 
   const closeAll = () => {
-    setActiveDropdown(null);
     setMobileMenuOpen(false);
   };
 
@@ -272,163 +180,47 @@ export default function Navbar({ onOpenSearch }: NavbarProps) {
                 )}
               </Link>
 
-              {/* Services Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setActiveDropdown("services")}
-                onMouseLeave={() => setActiveDropdown(null)}
+              {/* Services */}
+              <Link
+                href="/services"
+                role="menuitem"
+                aria-current={isRouteActive("/services") ? "page" : undefined}
+                onClick={closeAll}
+                className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold tracking-tight transition-all relative ${isRouteActive("/services")
+                  ? "text-primary font-bold"
+                  : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
+                  }`}
               >
-                <Link
-                  href="/services"
-                  role="menuitem"
-                  aria-current={isRouteActive("/services") ? "page" : undefined}
-                  onClick={closeAll}
-                  className={`flex items-center gap-1 px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold tracking-tight transition-all relative ${isRouteActive("/services")
-                    ? "text-primary font-bold"
-                    : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
-                    }`}
-                >
-                  <span>Services</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "services" ? "rotate-180 text-primary" : "text-on-surface-variant/60"
-                      }`}
+                <span>Services</span>
+                {isRouteActive("/services") && (
+                  <motion.div
+                    layoutId="activeNavIndicator"
+                    className="absolute bottom-0.5 left-3 right-3 h-0.5 bg-primary rounded-full shadow-[0_0_8px_rgba(0,101,144,0.4)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
-                  {isRouteActive("/services") && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0.5 left-3 right-3 h-0.5 bg-primary rounded-full shadow-[0_0_8px_rgba(0,101,144,0.4)]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </Link>
+                )}
+              </Link>
 
-                <AnimatePresence>
-                  {activeDropdown === "services" && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                      transition={{ duration: 0.18, ease: "easeOut" }}
-                      className="absolute top-full left-0 w-[500px] pt-3 z-50"
-                    >
-                      <div className="surface-card rounded-2xl border border-outline-variant/30 bg-white/98 shadow-2xl p-5 backdrop-blur-2xl">
-                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant/20">
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-primary font-manrope">
-                            End-to-End IT &amp; Security Services
-                          </span>
-                          <Link
-                            href="/services"
-                            onClick={closeAll}
-                            className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
-                          >
-                            <span>Full Scope</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          {serviceMenuItems.map((item, idx) => {
-                            const IconComp = item.icon;
-                            return (
-                              <Link
-                                key={idx}
-                                href={item.href}
-                                onClick={closeAll}
-                                className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-all group"
-                              >
-                                <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-primary group-hover:text-white transition-all">
-                                  <IconComp className="w-4 h-4" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <div className="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">
-                                    {item.title}
-                                  </div>
-                                  <div className="text-[10px] text-on-surface-variant line-clamp-1 mt-0.5">
-                                    {item.desc}
-                                  </div>
-                                </div>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Industries Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setActiveDropdown("industries")}
-                onMouseLeave={() => setActiveDropdown(null)}
+              {/* Industries */}
+              <Link
+                href="/industries"
+                role="menuitem"
+                aria-current={isRouteActive("/industries") ? "page" : undefined}
+                onClick={closeAll}
+                className={`px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold tracking-tight transition-all relative ${isRouteActive("/industries")
+                  ? "text-primary font-bold"
+                  : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
+                  }`}
               >
-                <Link
-                  href="/industries"
-                  role="menuitem"
-                  aria-current={isRouteActive("/industries") ? "page" : undefined}
-                  onClick={closeAll}
-                  className={`flex items-center gap-1 px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold tracking-tight transition-all relative ${isRouteActive("/industries")
-                    ? "text-primary font-bold"
-                    : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
-                    }`}
-                >
-                  <span>Industries</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === "industries" ? "rotate-180 text-primary" : "text-on-surface-variant/60"
-                      }`}
+                <span>Industries</span>
+                {isRouteActive("/industries") && (
+                  <motion.div
+                    layoutId="activeNavIndicator"
+                    className="absolute bottom-0.5 left-3 right-3 h-0.5 bg-primary rounded-full shadow-[0_0_8px_rgba(0,101,144,0.4)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
-                  {isRouteActive("/industries") && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0.5 left-3 right-3 h-0.5 bg-primary rounded-full shadow-[0_0_8px_rgba(0,101,144,0.4)]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </Link>
-
-                <AnimatePresence>
-                  {activeDropdown === "industries" && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                      transition={{ duration: 0.18, ease: "easeOut" }}
-                      className="absolute top-full left-0 w-[420px] pt-3 z-50"
-                    >
-                      <div className="surface-card rounded-2xl border border-outline-variant/30 bg-white/98 shadow-2xl p-4 backdrop-blur-2xl space-y-2">
-                        <div className="text-xs font-extrabold uppercase tracking-wider text-primary font-manrope pb-2 border-b border-outline-variant/20">
-                          Sector-Specific Specializations
-                        </div>
-
-                        {industryMenuItems.map((item, idx) => {
-                          const IconComp = item.icon;
-                          return (
-                            <Link
-                              key={idx}
-                              href={item.href}
-                              onClick={closeAll}
-                              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-surface-container-low transition-all group"
-                            >
-                              <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-primary group-hover:text-white transition-all">
-                                <IconComp className="w-4 h-4" />
-                              </div>
-                              <div>
-                                <div className="text-xs font-bold text-on-surface group-hover:text-primary transition-colors">
-                                  {item.title}
-                                </div>
-                                <div className="text-[10px] text-on-surface-variant mt-0.5 leading-tight">
-                                  {item.desc}
-                                </div>
-                              </div>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                )}
+              </Link>
             </div>
 
             {/* CENTER CLUSTER: Centered Brand Logo */}
@@ -624,50 +416,18 @@ export default function Navbar({ onOpenSearch }: NavbarProps) {
                   <ChevronRight className="w-4 h-4 text-on-surface-variant/40" />
                 </Link>
 
-                {/* Mobile Services Accordion */}
-                <div>
-                  <button
-                    onClick={() =>
-                      setExpandedMobileSection(
-                        expandedMobileSection === "services" ? null : "services"
-                      )
-                    }
-                    className={`w-full flex items-center justify-between p-3 rounded-xl transition-colors text-left ${isRouteActive("/services")
-                      ? "bg-primary/10 text-primary font-bold"
-                      : "hover:bg-surface-container"
-                      }`}
-                  >
-                    <span>Services &amp; AMC</span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform ${expandedMobileSection === "services"
-                        ? "rotate-180 text-primary"
-                        : "text-on-surface-variant/50"
-                        }`}
-                    />
-                  </button>
-                  {expandedMobileSection === "services" && (
-                    <div className="pl-4 pr-2 py-2 space-y-1 bg-surface-container-low/50 rounded-xl my-1 border border-outline-variant/20">
-                      {serviceMenuItems.map((item, idx) => {
-                        const IconComp = item.icon;
-                        return (
-                          <Link
-                            key={idx}
-                            href={item.href}
-                            aria-current={isRouteActive(item.href) ? "page" : undefined}
-                            onClick={closeAll}
-                            className={`flex items-center gap-2.5 py-2 px-3 rounded-lg text-xs hover:bg-surface-container font-medium ${isRouteActive(item.href)
-                              ? "bg-primary/10 text-primary font-bold"
-                              : "text-on-surface"
-                              }`}
-                          >
-                            <IconComp className="w-3.5 h-3.5 text-primary" />
-                            <span>{item.title}</span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
+                <Link
+                  href="/services"
+                  aria-current={isRouteActive("/services") ? "page" : undefined}
+                  onClick={closeAll}
+                  className={`flex items-center justify-between p-3 rounded-xl transition-colors ${isRouteActive("/services")
+                    ? "bg-primary/10 text-primary font-bold"
+                    : "hover:bg-surface-container"
+                    }`}
+                >
+                  <span>Services &amp; AMC</span>
+                  <ChevronRight className="w-4 h-4 text-on-surface-variant/40" />
+                </Link>
 
                 <Link
                   href="/projects"

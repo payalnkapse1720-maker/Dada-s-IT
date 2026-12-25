@@ -19,7 +19,7 @@ export const industriesData: Industry[] = [
       "Perimeter Intrusion Radar",
       "Comprehensive Annual Maintenance"
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCIopu5eeWs0FbQ1ZlTLOn2fBKlmX1D-0aQX71PTGQmC1ycUCBWXI6geO2kQy5WigFAWA6OpcNCd9AzqrLdGV4nHymtFb1ykQNDMslAU7k-crYNmDrJKurla0U7FznKaCiHI2kE9DXN7gndRWkABtid_0566K--XgWRq8R1G-kkjSEiEt3fzCW_u4oJbNLCIRGKoyB4cChgZMzdlCV6CsMwGxP48xotUDJ9ou1IUL3T02eYsAU4gKNQ0w"
+    image: "/images/industries/manufacturing-industrial.png"
   },
   {
     id: "financial-services",
@@ -39,7 +39,7 @@ export const industriesData: Industry[] = [
       "Vault Biometrics & EM Locks",
       "Disaster Recovery Mirroring"
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCWtX4-Ox2hlUr-8KDDMO0LCvdFdw7oHPPNsScX8yKkfRlgr24sq_u0qtkyQ6FFyZq4nKDehhUqCl5_Hx5IMW5tdHa3NPBfyePX8DiRuJ1EC7b1odrhRjb1oARa18Btsj1GcHD3u-VH999X4aJiAwxbuZwxuiy56sboOJzQwHT8Y_ipwMNwXrd4UGqM0-tJIgtHYPJhn2jiLAiwEoZxfgyYj-Qjxt6PpMkD6IOzek7PBsRqt5AIun9bZQ"
+    image: "/images/industries/banking-financial.png"
   },
   {
     id: "healthcare",
@@ -59,7 +59,7 @@ export const industriesData: Industry[] = [
       "High-Density SAN Storage",
       "Nurse-Call Intercom Integration"
     ],
-    image: "https://lh3.googleusercontent.com/aida/AP1WRLuY0m9zhbV3jsYR9SUQ-Dn7QBK0UFpw1D9xKz4IDzg74ZKralAS0_Rq27PqOPnwjt-XwdUW8GwjCCHrJu8rD1M1iw_cvs8QMPg0y1b5WhEgWwJQ3QbJz3Q7nJk571IiwjOA3DPfGvK9Kx8Yo8wsrUoNbi6JimztdqK4XwM-erKEn6SM_oyJ-XAbWADo_KkkO_AwNlgZD-2IweMHAL89qjAme_pDZl9VPQ3fPKhIY7HmZDKtDUDyNuwoUD3C"
+    image: "/images/industries/healthcare-pharma.png"
   },
   {
     id: "real-estate",
@@ -79,7 +79,7 @@ export const industriesData: Industry[] = [
       "Basement & Lobby CCTV",
       "Resident Intercom Networks"
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC9djt2MVNla-2Fe45oT-ZKwGVSqbkLy36Zbv8dWlS4Y8ldzM2IcW9IIXl-JiUi81KBBy6s8Y7CNvSdnQMxd_vfRqaRTbpv2IrU-XzlcO4p1V3K5QgZJe1NvJ79oOQ4hrslqLw1QrMNeh3-eiGZnu8Fxvi-14aBt8tzAFzJLXu1s6Vo8gSEk5-043GYfe9ojeKMgY7rrBujMuiN5s4kXpLr3rK4caT9jsBq6QijhG9QeVY_W8EBpe65JA"
+    image: "/images/industries/commercial-residential.png"
   },
   {
     id: "corporate",
@@ -99,6 +99,6 @@ export const industriesData: Industry[] = [
       "Workstation & Laptop Supply",
       "IT Facility Management (ITFMS)"
     ],
-    image: "https://lh3.googleusercontent.com/aida/AP1WRLvA6DmxwjIFxCS_E6fWP0ihVVJARjN740Z4DOWAh8zUaaH-jFpEGZFo98T93fZ9eS_yU-caePr4kdO39rN5eXcR6NHWolTGnmTjhFAadStUtHo9mE6sVZeTfnu3sFVCWiqrAZok8R3iDBZdJ66gNSYRBGglNQxq6ZD19ETiZa-2Nwb0Y1TE8K7RM--u8pa5CYQHEQ8CTb_7K1csPbo2L7c3lY8ajPPfuKbTM1_h3SeC0zXhoM8SKFXnm81s"
+    image: "/images/industries/corporate-headquarters.png"
   }
 ];

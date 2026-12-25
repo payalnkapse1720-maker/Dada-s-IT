@@ -171,24 +171,6 @@ export default function IndustriesSection({
               fill
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-on-background/70 via-transparent to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6">
-              <div className="p-4 rounded-xl bg-white/90 backdrop-blur-md border border-white/40 shadow-lg">
-                <div className="text-xs font-bold text-on-surface font-manrope">
-                  Turnkey Infrastructure Package
-                </div>
-                <div className="flex flex-wrap gap-1.5 mt-2">
-                  {currentIndustry.solutionsProvided.map((sol, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold"
-                    >
-                      {sol}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

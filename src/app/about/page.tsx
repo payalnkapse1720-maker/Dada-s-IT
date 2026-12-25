@@ -1,8 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Metadata } from "next";
-import { Shield, Award, Users, Target, Compass, Sparkles, CheckCircle2, ArrowRight, Quote } from "lucide-react";
+import { Shield, Users, Target, Compass, Sparkles, CheckCircle2, Quote, Heart, Layers } from "lucide-react";
 import { timelineData } from "@/data/timeline";
 import StatsSection from "@/components/sections/StatsSection";
 import CTASection from "@/components/sections/CTASection";
@@ -28,6 +27,67 @@ export default function AboutPage() {
         <p className="text-on-surface-variant text-base md:text-xl max-w-2xl mx-auto mt-4 leading-relaxed">
           Founded on the principles of zero-compromise precision, military-grade security, and rapid technical execution for mission-critical operations.
         </p>
+      </section>
+
+      {/* Client-Approved Story Sections */}
+      <section className="py-8 md:py-12 px-6 md:px-12 lg:px-16 max-w-[1440px] mx-auto space-y-8">
+        {/* 1. The Story Behind Our Name */}
+        <article className="surface-card rounded-3xl p-8 md:p-12 border border-outline-variant/30 bg-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+            <div className="lg:col-span-5 space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                <Heart className="w-5 h-5" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-on-surface font-manrope tracking-tight">
+                The Story Behind Our Name
+              </h2>
+              <h3 className="text-base md:text-lg font-bold text-primary font-manrope leading-snug">
+                A Name Rooted in Family. A Vision Built for the Future.
+              </h3>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4 text-sm md:text-base text-on-surface-variant leading-relaxed">
+              <p>
+                {"The name DADA'S carries a personal connection and a sense of respect. It was inspired by the father of Chandrakant Yeole, giving the business a meaningful identity rooted in family and values."}
+              </p>
+              <p>
+                {"More than just a name, it represents the inspiration behind the journey and the principles we aim to carry forward — trust, commitment and dedication."}
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {/* 2. Our Story */}
+        <article className="surface-card rounded-3xl p-8 md:p-12 border border-outline-variant/30 bg-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+            <div className="lg:col-span-5 space-y-3">
+              <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                <Layers className="w-5 h-5" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-on-surface font-manrope tracking-tight">
+                Our Story
+              </h2>
+              <h3 className="text-base md:text-lg font-bold text-primary font-manrope leading-snug">
+                Built Around Technology. Driven by Trust.
+              </h3>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4 text-sm md:text-base text-on-surface-variant leading-relaxed">
+              <p>
+                {"DADA'S I.T SERVICES & SECURITY SOLUTIONS was established with a simple objective: to make technology more accessible, reliable and practical for businesses."}
+              </p>
+              <p>
+                {"What began with a focus on IT products and services has evolved into a broader portfolio covering IT infrastructure, networking, telecom, surveillance, access control and security solutions."}
+              </p>
+              <p>
+                {"Today, we bring products, technical expertise and service capabilities together to help businesses build smarter, safer and more connected environments."}
+              </p>
+              <p className="font-bold text-on-surface font-manrope pt-2 border-t border-outline-variant/20">
+                {"Our journey continues with one focus — delivering technology that works for you."}
+              </p>
+            </div>
+          </div>
+        </article>
       </section>
 
       {/* Founder's Message Section */}

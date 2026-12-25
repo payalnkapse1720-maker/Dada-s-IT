@@ -17,7 +17,7 @@ export const projectsData: Project[] = [
       { label: "Industrial Cameras", value: "350+" },
       { label: "Bandwidth Uplink", value: "10 Gbps" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCIopu5eeWs0FbQ1ZlTLOn2fBKlmX1D-0aQX71PTGQmC1ycUCBWXI6geO2kQy5WigFAWA6OpcNCd9AzqrLdGV4nHymtFb1ykQNDMslAU7k-crYNmDrJKurla0U7FznKaCiHI2kE9DXN7gndRWkABtid_0566K--XgWRq8R1G-kkjSEiEt3fzCW_u4oJbNLCIRGKoyB4cChgZMzdlCV6CsMwGxP48xotUDJ9ou1IUL3T02eYsAU4gKNQ0w",
+    image: "/images/projects/enterprise-network-cctv.png",
     tag: "Manufacturing"
   },
   {
@@ -36,7 +36,7 @@ export const projectsData: Project[] = [
       { label: "4K PTZ Cameras", value: "180+" },
       { label: "Command Latency", value: "Zero Delay" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCWtX4-Ox2hlUr-8KDDMO0LCvdFdw7oHPPNsScX8yKkfRlgr24sq_u0qtkyQ6FFyZq4nKDehhUqCl5_Hx5IMW5tdHa3NPBfyePX8DiRuJ1EC7b1odrhRjb1oARa18Btsj1GcHD3u-VH999X4aJiAwxbuZwxuiy56sboOJzQwHT8Y_ipwMNwXrd4UGqM0-tJIgtHYPJhn2jiLAiwEoZxfgyYj-Qjxt6PpMkD6IOzek7PBsRqt5AIun9bZQ",
+    image: "/images/projects/stadium-access-control.png",
     tag: "Public Infrastructure"
   },
   {
@@ -55,7 +55,7 @@ export const projectsData: Project[] = [
       { label: "Workforce Logged", value: "1,200+" },
       { label: "SLA Adherence", value: "100%" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAbnSd1H46S4phLDEhR34HKFY3kxKQffsRLHmymtMN8ThyuqjFrzfRPQW4FR8RmEhasqqbvxWWl2DxcyW1j9XdJiFEmxIw1LwDFMLVCMA4kOvmiWWVfXOuzaLhN37pfuYavLvNvI4kKlTPro0xVu4d-wAI1Z1ofk2vhGhUa23JmqzOAd7xST17tu5LlPG7Wa7iJaO2a7sY4awbRgokV_6DU2ZIuMmj3v7ZylleZn7J4etMiTP4yH42lbA",
+    image: "/images/projects/industrial-campus-biometric.png",
     tag: "Engineering"
   },
   {
@@ -74,7 +74,7 @@ export const projectsData: Project[] = [
       { label: "Recovery Time (RTO)", value: "<15 Mins" },
       { label: "Data Redundancy", value: "Triple Tier" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDews7LI5yuukkIYeIlta2sF8I8BEvvUDh0C38GemiGk7LEmlwmUaZA27J9gn55dg03bwFXe3kphbdSwm3sS2Laws8f5iSToefDDF2Mvz9-GVYZNmxk-60GjrHZpXVQ-5OUUXelOCwin_nB54upWsU_YT2plN_BOOzkdUYq6BDrfczX7MhaRoZW395zAc5uZuZ37PniuqobC-Oqbv-npePtBNin71vveGwh6erq4oQQySUKGEXnFWF9qw",
+    image: "/images/projects/server-virtualization-itfms.png",
     tag: "IT Management"
   },
   {
@@ -93,7 +93,7 @@ export const projectsData: Project[] = [
       { label: "Endpoints Protected", value: "150+" },
       { label: "VPN Throughput", value: "Gigabit" }
     ],
-    image: "https://lh3.googleusercontent.com/aida/AP1WRLuY0m9zhbV3jsYR9SUQ-Dn7QBK0UFpw1D9xKz4IDzg74ZKralAS0_Rq27PqOPnwjt-XwdUW8GwjCCHrJu8rD1M1iw_cvs8QMPg0y1b5WhEgWwJQ3QbJz3Q7nJk571IiwjOA3DPfGvK9Kx8Yo8wsrUoNbi6JimztdqK4XwM-erKEn6SM_oyJ-XAbWADo_KkkO_AwNlgZD-2IweMHAL89qjAme_pDZl9VPQ3fPKhIY7HmZDKtDUDyNuwoUD3C",
+    image: "/images/projects/corporate-lan-firewall.png",
     tag: "Corporate"
   },
   {
@@ -112,7 +112,7 @@ export const projectsData: Project[] = [
       { label: "Gate Automation", value: "100%" },
       { label: "Incident Resolution", value: "<10 Mins" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC9djt2MVNla-2Fe45oT-ZKwGVSqbkLy36Zbv8dWlS4Y8ldzM2IcW9IIXl-JiUi81KBBy6s8Y7CNvSdnQMxd_vfRqaRTbpv2IrU-XzlcO4p1V3K5QgZJe1NvJ79oOQ4hrslqLw1QrMNeh3-eiGZnu8Fxvi-14aBt8tzAFzJLXu1s6Vo8gSEk5-043GYfe9ojeKMgY7rrBujMuiN5s4kXpLr3rK4caT9jsBq6QijhG9QeVY_W8EBpe65JA",
+    image: "/images/projects/residential-cctv-vdp.png",
     tag: "Real Estate"
   },
   {
@@ -131,7 +131,7 @@ export const projectsData: Project[] = [
       { label: "Surveillance Nodes", value: "120+" },
       { label: "Uptime Standard", value: "99.9%" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCIopu5eeWs0FbQ1ZlTLOn2fBKlmX1D-0aQX71PTGQmC1ycUCBWXI6geO2kQy5WigFAWA6OpcNCd9AzqrLdGV4nHymtFb1ykQNDMslAU7k-crYNmDrJKurla0U7FznKaCiHI2kE9DXN7gndRWkABtid_0566K--XgWRq8R1G-kkjSEiEt3fzCW_u4oJbNLCIRGKoyB4cChgZMzdlCV6CsMwGxP48xotUDJ9ou1IUL3T02eYsAU4gKNQ0w",
+    image: "/images/projects/perimeter-security-access.png",
     tag: "Residential"
   },
   {
@@ -150,7 +150,7 @@ export const projectsData: Project[] = [
       { label: "Sites Connected", value: "8 Sites" },
       { label: "Live Feed Reliability", value: "99.8%" }
     ],
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAbnSd1H46S4phLDEhR34HKFY3kxKQffsRLHmymtMN8ThyuqjFrzfRPQW4FR8RmEhasqqbvxWWl2DxcyW1j9XdJiFEmxIw1LwDFMLVCMA4kOvmiWWVfXOuzaLhN37pfuYavLvNvI4kKlTPro0xVu4d-wAI1Z1ofk2vhGhUa23JmqzOAd7xST17tu5LlPG7Wa7iJaO2a7sY4awbRgokV_6DU2ZIuMmj3v7ZylleZn7J4etMiTP4yH42lbA",
+    image: "/images/projects/construction-network-security.png",
     tag: "Construction"
   }
 ];
